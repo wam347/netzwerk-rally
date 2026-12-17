@@ -2,6 +2,10 @@
 // Sprachmodus: 'de' | 'en' | 'de-uk' | 'de-tr'  → Hauptsprache + optionale Zweitsprache.
 window.UI = {
   de: {
+    reviewHint: 'Klickt oben auf eine Mission, um sie noch einmal anzuschauen.',
+    missionsL: 'Missionen', history: 'Verlauf dieser Mission', backLive: '▶ Zurück zur aktuellen Frage', viewing: 'Rückblick',
+    firstTry: (n, p) => `✔ ${n}: richtig im 1. Versuch (+${p})`, secondTry: (n, p) => `✔ ${n}: richtig im 2. Versuch (+${p})`,
+    revealedBy: n => `💡 ${n}: Lösung nach 2 Fehlern`, otherAnswers: 'Weitere Antworten anzeigen', noHist: 'Noch keine Fragen beantwortet.',
     lang: 'Sprache', name: 'Dein Name', room: 'Raumcode (z. B. TAI11)', join: 'Beitreten',
     players: 'Spieler', points: 'Team-Punkte', roomL: 'Raum', host: 'Spielleitung',
     start: 'Spiel starten', waitHost: n => `Warte, bis ${n} das Spiel startet …`,
@@ -33,6 +37,10 @@ window.UI = {
     ]
   },
   en: {
+    reviewHint: 'Click a mission above to look at it again.',
+    missionsL: 'Missions', history: 'History of this mission', backLive: '▶ Back to the current question', viewing: 'Review',
+    firstTry: (n, p) => `✔ ${n}: correct on 1st try (+${p})`, secondTry: (n, p) => `✔ ${n}: correct on 2nd try (+${p})`,
+    revealedBy: n => `💡 ${n}: solution after 2 mistakes`, otherAnswers: 'Show other answers', noHist: 'No questions answered yet.',
     lang: 'Language', name: 'Your name', room: 'Room code (e.g. TAI11)', join: 'Join',
     players: 'Players', points: 'Team points', roomL: 'Room', host: 'Game leader',
     start: 'Start game', waitHost: n => `Wait until ${n} starts the game …`,
@@ -64,6 +72,10 @@ window.UI = {
     ]
   },
   uk: {
+    reviewHint: 'Натисніть угорі на місію, щоб переглянути її ще раз.',
+    missionsL: 'Місії', history: 'Хід цієї місії', backLive: '▶ Назад до поточного питання', viewing: 'Перегляд',
+    firstTry: (n, p) => `✔ ${n}: правильно з 1-ї спроби (+${p})`, secondTry: (n, p) => `✔ ${n}: правильно з 2-ї спроби (+${p})`,
+    revealedBy: n => `💡 ${n}: розв’язок після 2 помилок`, otherAnswers: 'Показати інші відповіді', noHist: 'Ще немає відповідей.',
     lang: 'Мова', name: 'Твоє ім’я', room: 'Код кімнати (напр. TAI11)', join: 'Увійти',
     players: 'Гравці', points: 'Бали команди', roomL: 'Кімната', host: 'Ведучий',
     start: 'Почати гру', waitHost: n => `Зачекай, поки ${n} почне гру …`,
@@ -95,6 +107,10 @@ window.UI = {
     ]
   },
   tr: {
+    reviewHint: 'Tekrar bakmak için yukarıdan bir göreve tıklayın.',
+    missionsL: 'Görevler', history: 'Bu görevin geçmişi', backLive: '▶ Güncel soruya dön', viewing: 'Geriye bakış',
+    firstTry: (n, p) => `✔ ${n}: 1. denemede doğru (+${p})`, secondTry: (n, p) => `✔ ${n}: 2. denemede doğru (+${p})`,
+    revealedBy: n => `💡 ${n}: 2 hatadan sonra çözüm`, otherAnswers: 'Diğer cevapları göster', noHist: 'Henüz cevaplanan soru yok.',
     lang: 'Dil', name: 'Adın', room: 'Oda kodu (ör. TAI11)', join: 'Katıl',
     players: 'Oyuncular', points: 'Takım puanı', roomL: 'Oda', host: 'Oyun yöneticisi',
     start: 'Oyunu başlat', waitHost: n => `${n} oyunu başlatana kadar bekle …`,

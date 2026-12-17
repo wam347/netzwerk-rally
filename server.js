@@ -28,7 +28,7 @@ function send(code) {
     players: r.players.map(x => x.name), host: host && host.name,
     score: r.score, log: r.log.slice(-10),
     mi: r.mi, si: r.si, total: missions.length,
-    order: r.order, tried: r.tried, fb: r.fb,
+    order: r.order, tried: r.tried, fb: r.fb, hist: r.hist,
     who: a && a.name, isActive: !!a && a.id === p.id,
     canNext: !!r.fb && ((a && a.id === p.id) || (host && host.id === p.id))
   }));
@@ -41,7 +41,7 @@ io.on('connection', sock => {
     const c = String(room || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12);
     name = String(name || '').trim().slice(0, 20);
     if (!c || !name) return;
-    const r = rooms[c] = rooms[c] || { players: [], phase: 'lobby', mi: 0, si: 0, turn: 0, score: 0, log: [], chat: [], order: [], tried: [], fb: null };
+    const r = rooms[c] = rooms[c] || { players: [], phase: 'lobby', mi: 0, si: 0, turn: 0, score: 0, log: [], chat: [], order: [], tried: [], fb: null, hist: [] };
     if (r.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return sock.emit('err', 'nameTaken');
     code = c;
     r.players.push({ id: sock.id, name }); sock.join(code);
@@ -51,7 +51,7 @@ io.on('connection', sock => {
 
   sock.on('start', () => {
     const r = rooms[code]; if (!r || r.players[0].id !== sock.id || r.phase === 'play') return;
-    Object.assign(r, { phase: 'play', mi: 0, si: 0, turn: 0, score: 0, log: [{ k: 'start' }] });
+    Object.assign(r, { phase: 'play', mi: 0, si: 0, turn: 0, score: 0, log: [{ k: 'start' }], hist: [] });
     newStep(r); send(code);
   });
 
@@ -63,10 +63,14 @@ io.on('connection', sock => {
     if (idx === 0) {
       const pts = POINTS[r.tried.length] || 0;
       r.score += pts; r.fb = { res: 'ok' };
+      r.hist.push({ mi: r.mi, si: r.si, res: 'ok', n: a.name, p: pts, tried: r.tried.slice() });
       log(r, { k: 'ok', n: a.name, p: pts });
     } else {
       r.tried.push(idx);
-      if (r.tried.length >= MAX_TRIES) { r.fb = { res: 'reveal' }; log(r, { k: 'reveal', n: a.name }); }
+      if (r.tried.length >= MAX_TRIES) {
+        r.fb = { res: 'reveal' }; log(r, { k: 'reveal', n: a.name });
+        r.hist.push({ mi: r.mi, si: r.si, res: 'reveal', n: a.name, p: 0, tried: r.tried.slice() });
+      }
       else log(r, { k: 'bad', n: a.name });
     }
     send(code);
@@ -84,7 +88,7 @@ io.on('connection', sock => {
 
   sock.on('restart', () => {
     const r = rooms[code]; if (!r || r.players[0].id !== sock.id || r.phase !== 'done') return;
-    Object.assign(r, { phase: 'lobby', mi: 0, si: 0, turn: 0, score: 0, log: [], fb: null, tried: [], order: [] });
+    Object.assign(r, { phase: 'lobby', mi: 0, si: 0, turn: 0, score: 0, log: [], fb: null, tried: [], order: [], hist: [] });
     send(code);
   });
 

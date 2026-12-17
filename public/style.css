@@ -56,3 +56,16 @@ input{width:100%;background:#f8fafc;color:#0f172a;margin:4px 0}
 .lex{background:var(--card2);border-radius:10px;padding:10px;margin:8px 0}
 .lex dt{font-weight:bold;color:#fde68a}.lex dd{margin:4px 0 0}
 .minibtn{background:#334155;color:var(--text);cursor:pointer;padding:6px 10px;font-size:.9em}
+
+/* Verlauf & Missions-Leiste */
+.mnav{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mbtn{background:var(--card2);color:var(--text);cursor:pointer;padding:7px 10px;font-size:.92em;border:2px solid transparent}
+.mbtn.done{background:var(--okbg);color:#dcfce7}.mbtn.live{background:#1e3a8a}
+.mbtn.locked{opacity:.45;cursor:default}.mbtn.sel{border-color:var(--yellow)}
+.sect{margin:14px 2px 8px;color:var(--muted);font-size:1em}
+.hist{border-left:4px solid #334155;opacity:.95}
+.hist .q{font-size:1em}
+.current{border:2px solid #3b82f6;scroll-margin-top:80px}
+div.opt{cursor:default;padding:9px 11px;border-radius:8px}
+details{margin-top:6px}summary{cursor:pointer;color:#93c5fd;padding:4px 0}
+#liveBtn{margin:0 0 12px}

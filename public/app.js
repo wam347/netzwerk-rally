@@ -76,46 +76,97 @@ function logLine(e) {
   return '';
 }
 
+let viewMi = null;        // null = aktuelle Frage, sonst Index einer abgeschlossenen Mission (Rückblick)
+let lastKey = '';
+
+// Eine Antwort als Kasten; mode: 'live' | 'result'
+function optHTML(s, i, x, mode, tried) {
+  const o = s.opts[i]; let cls = 'opt', tag = '', why = '';
+  const isTried = tried.includes(i);
+  if (mode === 'result') {
+    if (i === 0) { cls += ' right'; tag = U('rightAnswer'); }
+    else if (isTried) { cls += ' wrong'; tag = U('chosen'); }
+    else { cls += ' rest'; tag = U('other'); }
+    why = '<span class="why">' + T(o.why) + '</span>';
+  } else if (isTried) { cls += ' tried'; tag = U('tried'); }
+  else if (!x.isActive) cls += ' view';
+  const dis = mode === 'result' || isTried || !x.isActive;
+  const el = mode === 'result' ? 'div' : 'button';
+  return '<' + el + ' class="' + cls + '"' + (el === 'button' ? ' data-i="' + i + '"' + (dis ? ' disabled' : '') : '') + '>' +
+    (tag ? '<span class="tag">' + tag + '</span><br>' : '') + T(o.t) + why + '</' + el + '>';
+}
+
+// Eine bereits beantwortete Frage im Verlauf
+function histHTML(e) {
+  const s = C.missions[e.mi].steps[e.si];
+  const res = e.res === 'reveal' ? U('revealedBy', e.n) : e.tried.length ? U('secondTry', e.n, e.p) : U('firstTry', e.n, e.p);
+  const shown = [0, ...e.tried], rest = s.opts.map((_, i) => i).filter(i => !shown.includes(i));
+  return '<div class="card hist"><div class="muted">' + esc(U1('step', e.si + 1, C.missions[e.mi].steps.length)) + '</div>' +
+    '<span class="role">' + T(s.role) + '</span><div class="q">' + T(s.q) + '</div>' +
+    '<div class="result ' + (e.res === 'ok' ? 'ok' : 'rev') + '">' + res + '</div>' +
+    shown.map(i => optHTML(s, i, st, 'result', e.tried)).join('') +
+    (rest.length ? '<details><summary>' + U('otherAnswers') + '</summary>' + rest.map(i => optHTML(s, i, st, 'result', e.tried)).join('') + '</details>' : '') +
+    '</div>';
+}
+
+function missionHead(mi, sub) {
+  const m = C.missions[mi];
+  return '<div class="card"><div class="muted">' + esc(sub) + '</div>' +
+    '<h2>' + T(m.title) + '</h2><div class="story">' + T(m.story) + '</div>' +
+    '<div class="net">🌐 ' + T(C.network) + '</div>' +
+    '<button class="minibtn lexM" data-mi="' + mi + '">' + esc(U1('lexicon')) + '</button></div>';
+}
+
+// Missions-Leiste: abgeschlossene Missionen sind anklickbar
+function missionNav(x) {
+  const cur = x.phase === 'done' ? x.total : x.mi;
+  return '<div class="card mnav"><span class="muted">' + esc(U1('missionsL')) + ':</span>' + C.missions.map((m, i) => {
+    const done = i < cur, live = i === cur && x.phase === 'play';
+    const sel = viewMi === i || (viewMi === null && live);
+    return '<button class="mbtn' + (done ? ' done' : live ? ' live' : ' locked') + (sel ? ' sel' : '') + '" data-mi="' + i + '"' +
+      (done || live ? '' : ' disabled') + ' title="' + esc(m.title[langs()[0]] || m.title.de) + '">' +
+      (done ? '✔ ' : live ? '▶ ' : '🔒 ') + (i + 1) + ' ' + esc(m.id.toUpperCase()) + '</button>';
+  }).join('') + '</div>';
+}
+
 function render() {
   const x = st;
   $('layout').classList.add('ingame'); $('chatbox').hidden = false;
+  const cur = x.phase === 'done' ? x.total : x.mi;
+  if (x.phase === 'lobby' || (viewMi !== null && viewMi >= cur)) viewMi = null;
+
   let h = '<div class="card bar"><span>' + esc(U1('roomL')) + ': <b>' + esc(x.code) + '</b></span><span>' + esc(U1('points')) + ': <b>' + x.score + '</b></span>' +
     '<span>' + esc(U1('players')) + ': ' + x.players.map(p => p === x.me ? '<span class="me">' + esc(p) + '</span>' : esc(p)).join(', ') + '</span></div>';
+
+  if (x.phase !== 'lobby') h += missionNav(x);
 
   if (x.phase === 'lobby') {
     h += '<div class="card">' + howHTML() + '</div><div class="card">' +
       (x.host === x.me ? '<button class="big" id="startBtn">' + U('start') + '</button>' : '<p class="muted">' + U('waitHost', x.host) + '</p>') + '</div>';
+  } else if (viewMi !== null) {
+    // Rückblick auf eine abgeschlossene Mission
+    if (x.phase === 'play') h += '<button class="big" id="liveBtn">' + U('backLive') + '</button>';
+    h += '<p class="muted" style="margin:0 2px 10px">' + U('reviewHint') + '</p>';
+    h += missionHead(viewMi, U1('viewing') + ' · ' + U1('mission', viewMi + 1, x.total));
+    h += x.hist.filter(e => e.mi === viewMi).map(histHTML).join('');
   } else if (x.phase === 'done') {
-    h += '<div class="card"><h2>' + U('done') + '</h2><p>' + U('points') + ': <b>' + x.score + '</b></p>' +
+    h += '<div class="card"><h2>' + U('done') + '</h2><p>' + esc(U1('points')) + ': <b>' + x.score + '</b></p>' +
+      '<p class="muted">' + U('reviewHint') + '</p>' +
       (x.host === x.me ? '<button class="big" id="againBtn">' + U('again') + '</button>' : '') + '</div>';
   } else {
     const m = C.missions[x.mi], s = m.steps[x.si];
-    h += '<div class="card"><div class="muted">' + esc(U1('mission', x.mi + 1, x.total) + ' · ' + U1('step', x.si + 1, m.steps.length)) + '</div>' +
-      '<h2>' + T(m.title) + '</h2><div class="story">' + T(m.story) + '</div>' +
-      '<div class="net">🌐 ' + T(C.network) + '</div>' +
-      '<button class="minibtn" id="lexMission">' + esc(U1('lexicon')) + '</button></div>';
+    h += missionHead(x.mi, U1('mission', x.mi + 1, x.total) + ' · ' + U1('step', x.si + 1, m.steps.length));
+    // Verlauf: bereits beantwortete Fragen dieser Mission bleiben stehen
+    const past = x.hist.filter(e => e.mi === x.mi && e.si < x.si);
+    if (past.length) h += '<h3 class="sect">📜 ' + U('history') + '</h3>' + past.map(histHTML).join('');
 
-    h += '<div class="card"><span class="role">' + T(s.role) + '</span><div class="q">' + T(s.q) + '</div>';
+    h += '<div class="card current" id="current"><div class="muted">' + esc(U1('step', x.si + 1, m.steps.length)) + '</div>' +
+      '<span class="role">' + T(s.role) + '</span><div class="q">' + T(s.q) + '</div>';
     if (!x.fb) h += '<div class="turn' + (x.isActive ? ' mine' : '') + '">' + (x.isActive ? U('yourTurn') : U('turnOf', x.who)) +
       (x.tried.length ? ' · ' + U('tries', 2 - x.tried.length) : '') + '</div>';
     else h += '<div class="result ' + (x.fb.res === 'ok' ? 'ok' : 'rev') + '">' + (x.fb.res === 'ok' ? '✔ ' + U('correct') : '💡 ' + U('revealed')) + '</div>';
-
-    // Antworten – alle Spieler sehen sie, nur die aktive Person kann klicken
-    h += x.order.map(i => {
-      const o = s.opts[i], tried = x.tried.includes(i);
-      let cls = 'opt', tag = '', why = '';
-      if (x.fb) {
-        if (i === 0) { cls += ' right'; tag = U('rightAnswer'); }
-        else if (tried) { cls += ' wrong'; tag = U('chosen'); }
-        else { cls += ' rest'; tag = U('other'); }
-        why = '<span class="why">' + T(o.why) + '</span>';
-      } else if (tried) { cls += ' tried'; tag = U('tried'); }
-      else if (!x.isActive) cls += ' view';
-      const dis = x.fb || tried || !x.isActive;
-      return '<button class="' + cls + '" data-i="' + i + '"' + (dis ? ' disabled' : '') + '>' +
-        (tag ? '<span class="tag">' + tag + '</span><br>' : '') + T(o.t) + why + '</button>';
-    }).join('');
-
+    // Antworten – alle sehen sie, nur die aktive Person kann klicken
+    h += x.order.map(i => optHTML(s, i, x, x.fb ? 'result' : 'live', x.tried)).join('');
     if (x.fb) h += x.canNext ? '<button class="big" id="nextBtn">' + U('next') + '</button>' : '<p class="muted">' + U('waitNext', x.who) + '</p>';
     h += '</div>';
   }
@@ -126,8 +177,17 @@ function render() {
   on('startBtn', () => sock.emit('start'));
   on('againBtn', () => sock.emit('restart'));
   on('nextBtn', () => sock.emit('next'));
-  on('lexMission', () => { lexFilter = C.missions[x.mi].id; openModal('lex'); });
+  on('liveBtn', () => { viewMi = null; lastKey = ''; render(); });
+  $('game').querySelectorAll('.lexM').forEach(b => b.onclick = () => { lexFilter = C.missions[b.dataset.mi].id; openModal('lex'); });
+  $('game').querySelectorAll('.mbtn:not(:disabled)').forEach(b => b.onclick = () => {
+    const i = Number(b.dataset.mi); viewMi = (x.phase === 'play' && i === x.mi) ? null : i; lastKey = ''; render(); window.scrollTo(0, 0);
+  });
   $('game').querySelectorAll('.opt[data-i]:not(:disabled)').forEach(b => b.onclick = () => sock.emit('answer', Number(b.dataset.i)));
+
+  // Bei neuer Frage zur aktuellen Frage scrollen (Verlauf steht darüber)
+  const key = x.phase + ':' + x.mi + ':' + x.si;
+  if (viewMi === null && x.phase === 'play' && key !== lastKey && x.si > 0 && $('current')) $('current').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  lastKey = key;
 }
 
 // ---------- Lexikon / Anleitung (Fenster) ----------
