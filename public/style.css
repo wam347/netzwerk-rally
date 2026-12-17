@@ -1,0 +1,58 @@
+:root{--bg:#0f172a;--card:#1e293b;--card2:#273449;--text:#e2e8f0;--muted:#94a3b8;--blue:#2563eb;--blue2:#1d4ed8;
+  --ok:#16a34a;--okbg:#14532d;--bad:#dc2626;--badbg:#4c1d1d;--yellow:#facc15}
+*{box-sizing:border-box}
+body{font-family:Calibri,Arial,sans-serif;margin:0;background:var(--bg);color:var(--text);font-size:17px;line-height:1.4}
+header{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:#020617;position:sticky;top:0;z-index:5}
+h1{font-size:1.35em;margin:0}h2{margin:.2em 0 .4em;font-size:1.25em}h3{margin:0 0 8px}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+select,input,button{font:inherit;border-radius:8px;border:0;padding:9px 11px}
+select{background:var(--card2);color:var(--text)}
+.tbtn{background:var(--card2);color:var(--text);cursor:pointer}.tbtn:hover{background:#334155}
+#layout{max-width:1100px;margin:0 auto;padding:12px 16px;display:grid;gap:14px;grid-template-columns:1fr}
+@media(min-width:900px){#layout.ingame{grid-template-columns:1fr 320px}}
+.card{background:var(--card);border-radius:12px;padding:14px;margin:0 0 12px}
+input{width:100%;background:#f8fafc;color:#0f172a;margin:4px 0}
+.big{background:var(--blue);color:#fff;cursor:pointer;width:100%;margin-top:6px;font-weight:bold}.big:hover{background:var(--blue2)}
+.tr{display:block;font-size:.88em;color:#93c5fd;font-style:italic;margin-top:2px}
+.muted{color:var(--muted)}.me{color:var(--yellow);font-weight:bold}
+.bar{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.role{display:inline-block;background:#3b0764;color:#f5d0fe;border-radius:999px;padding:4px 12px;margin:4px 0 8px;font-weight:bold}
+.story{white-space:pre-line}
+.net{font-size:.9em;color:var(--muted);border-left:3px solid #334155;padding-left:8px;margin:8px 0}
+.q{font-size:1.1em;font-weight:bold;margin:12px 0 8px}
+.opt{display:block;width:100%;text-align:left;background:var(--blue);color:#fff;margin:6px 0;cursor:pointer;border:2px solid transparent}
+.opt:hover:not(:disabled){background:var(--blue2)}
+.opt:disabled{cursor:default}
+.opt.view{background:#334155;color:#e2e8f0}
+.opt.tried{background:var(--badbg);color:#fecaca;text-decoration:line-through;opacity:.85}
+.opt.tried .tr{color:#fca5a5}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:#dcfce7;text-decoration:none;opacity:1}
+.opt.wrong{background:var(--badbg);border-color:var(--bad);color:#fee2e2;text-decoration:none;opacity:1}
+.opt.rest{background:#1f2937;color:#cbd5e1}
+.why{display:block;margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.15);font-size:.93em;color:inherit;text-decoration:none}
+.tag{display:inline-block;font-size:.75em;font-weight:bold;text-transform:uppercase;letter-spacing:.03em;opacity:.85;margin-bottom:2px}
+.turn{padding:10px;border-radius:8px;background:#1e3a8a;margin:8px 0}
+.turn.mine{background:#854d0e;color:#fef9c3;font-weight:bold}
+.result{padding:10px;border-radius:8px;margin:10px 0;font-weight:bold}
+.result.ok{background:var(--okbg)}.result.rev{background:#713f12}
+.log div{margin:3px 0;font-size:.93em}
+.how ol{padding-left:22px;margin:6px 0}.how li{margin:6px 0}
+/* Chat */
+#chatbox{background:var(--card);border-radius:12px;padding:12px;display:flex;flex-direction:column;height:min(50vh,420px)}
+@media(min-width:900px){#chatbox{height:min(75vh,600px)}}
+@media(min-width:900px){#chatbox{position:sticky;top:70px}}
+#chatlist{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:4px}
+.msg{background:var(--card2);border-radius:10px;padding:6px 10px;max-width:90%;word-wrap:break-word}
+.msg.own{align-self:flex-end;background:#1e40af}
+.msg b{font-size:.85em;color:var(--yellow);display:block}
+#chatform{display:flex;gap:6px;margin-top:8px}#chatform input{margin:0}
+#chatsend{background:var(--blue);color:#fff;cursor:pointer}
+/* Modal */
+#modal{position:fixed;inset:0;background:rgba(2,6,23,.75);display:flex;align-items:flex-start;justify-content:center;padding:30px 12px;z-index:10;overflow-y:auto}
+#modal[hidden]{display:none}
+.mbox{background:var(--card);border-radius:14px;padding:18px;max-width:720px;width:100%;position:relative}
+.mclose{position:absolute;right:10px;top:10px;background:var(--card2);color:var(--text);cursor:pointer}
+.lexbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}.lexbar input,.lexbar select{flex:1;min-width:160px;margin:0}
+.lex{background:var(--card2);border-radius:10px;padding:10px;margin:8px 0}
+.lex dt{font-weight:bold;color:#fde68a}.lex dd{margin:4px 0 0}
+.minibtn{background:#334155;color:var(--text);cursor:pointer;padding:6px 10px;font-size:.9em}
