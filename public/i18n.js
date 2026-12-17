@@ -2,6 +2,24 @@
 // Sprachmodus: 'de' | 'en' | 'de-uk' | 'de-tr'  → Hauptsprache + optionale Zweitsprache.
 window.UI = {
   de: {
+    modeL: 'Spielmodus', modeTeam: '👥 Team – gemeinsam, eine Person antwortet', modeComp: '⚡ Wettbewerb – alle gleichzeitig, wer ist am schnellsten?',
+    timeL: 'Zeit pro Frage', sec: n => `${n} Sekunden`, howTeamT: '👥 Teamspiel', howCompT: '⚡ Wettbewerb',
+    howComp: [
+      'Alle spielen gegeneinander. Alle bekommen dieselbe Frage zur selben Zeit.',
+      'Klicke so schnell wie möglich auf die richtige Antwort.',
+      'Punkte für richtig: Platz 1 = 10, Platz 2 = 8, Platz 3 = 6, danach 5.',
+      'Falsche Antwort: −3 Punkte. Nach 2 Fehlern bist du bei dieser Frage raus.',
+      'Die Zeit ist begrenzt. Sind alle fertig oder ist die Zeit um, zeigt das Spiel die Lösung mit Erklärung.',
+      'Die Spielleitung startet dann die nächste Frage. Am Ende gibt es eine Rangliste.'
+    ],
+    compGo: 'Alle antworten gleichzeitig – sei schnell!', answered: (a, b) => `${a} von ${b} fertig`,
+    youOk: (r, p) => `✔ Richtig! Platz ${r}, +${p} Punkte. Warte auf die anderen …`, youBad: p => `✘ Falsch (${p} Punkte). Du hast noch einen Versuch.`,
+    youOut: '✘ Zweimal falsch – bei dieser Frage bist du raus. Warte auf die anderen …', timeOver: '⏱ Zeit abgelaufen!',
+    results: 'Ergebnis dieser Frage', colRank: 'Platz', colName: 'Name', colTime: 'Zeit', colPts: 'Punkte',
+    chosenBy: n => `gewählt von: ${n}`, nextHost: n => `${n} startet die nächste Frage.`,
+    ranking: 'Rangliste', myScore: 'Meine Punkte', winner: n => `🏆 Sieg: ${n}`,
+    logCOk: (n, r, p) => `⚡ ${n}: richtig – Platz ${r} (+${p})`, logCBad: (n, p) => `✘ ${n}: falsch (${p})`,
+    logCOut: (n, p) => `✘ ${n}: zweimal falsch (${p}) – raus für diese Frage`, logTimeUp: '⏱ Zeit abgelaufen!', logStartComp: 'Wettbewerb gestartet. Viel Glück!',
     reviewHint: 'Klickt oben auf eine Mission, um sie noch einmal anzuschauen.',
     missionsL: 'Missionen', history: 'Verlauf dieser Mission', backLive: '▶ Zurück zur aktuellen Frage', viewing: 'Rückblick',
     firstTry: (n, p) => `✔ ${n}: richtig im 1. Versuch (+${p})`, secondTry: (n, p) => `✔ ${n}: richtig im 2. Versuch (+${p})`,
@@ -37,6 +55,24 @@ window.UI = {
     ]
   },
   en: {
+    modeL: 'Game mode', modeTeam: '👥 Team – together, one person answers', modeComp: '⚡ Competition – everyone at once, who is fastest?',
+    timeL: 'Time per question', sec: n => `${n} seconds`, howTeamT: '👥 Team game', howCompT: '⚡ Competition',
+    howComp: [
+      'Everyone plays against each other. Everyone gets the same question at the same time.',
+      'Click the correct answer as fast as you can.',
+      'Points for correct: 1st place = 10, 2nd = 8, 3rd = 6, after that 5.',
+      'Wrong answer: −3 points. After 2 mistakes you are out for this question.',
+      'Time is limited. When everyone is finished or time is up, the game shows the solution with an explanation.',
+      'Then the game leader starts the next question. At the end there is a ranking.'
+    ],
+    compGo: 'Everyone answers at the same time – be quick!', answered: (a, b) => `${a} of ${b} finished`,
+    youOk: (r, p) => `✔ Correct! Place ${r}, +${p} points. Waiting for the others …`, youBad: p => `✘ Wrong (${p} points). You have one more try.`,
+    youOut: '✘ Wrong twice – you are out for this question. Waiting for the others …', timeOver: '⏱ Time is up!',
+    results: 'Result of this question', colRank: 'Place', colName: 'Name', colTime: 'Time', colPts: 'Points',
+    chosenBy: n => `chosen by: ${n}`, nextHost: n => `${n} starts the next question.`,
+    ranking: 'Ranking', myScore: 'My points', winner: n => `🏆 Winner: ${n}`,
+    logCOk: (n, r, p) => `⚡ ${n}: correct – place ${r} (+${p})`, logCBad: (n, p) => `✘ ${n}: wrong (${p})`,
+    logCOut: (n, p) => `✘ ${n}: wrong twice (${p}) – out for this question`, logTimeUp: '⏱ Time is up!', logStartComp: 'Competition started. Good luck!',
     reviewHint: 'Click a mission above to look at it again.',
     missionsL: 'Missions', history: 'History of this mission', backLive: '▶ Back to the current question', viewing: 'Review',
     firstTry: (n, p) => `✔ ${n}: correct on 1st try (+${p})`, secondTry: (n, p) => `✔ ${n}: correct on 2nd try (+${p})`,
@@ -72,6 +108,24 @@ window.UI = {
     ]
   },
   uk: {
+    modeL: 'Режим гри', modeTeam: '👥 Команда – разом, відповідає одна людина', modeComp: '⚡ Змагання – усі одночасно, хто найшвидший?',
+    timeL: 'Час на питання', sec: n => `${n} секунд`, howTeamT: '👥 Командна гра', howCompT: '⚡ Змагання',
+    howComp: [
+      'Усі грають одне проти одного. Усі отримують те саме питання в той самий час.',
+      'Натисни правильну відповідь якомога швидше.',
+      'Бали за правильну відповідь: 1-ше місце = 10, 2-ге = 8, 3-тє = 6, далі 5.',
+      'Неправильна відповідь: −3 бали. Після 2 помилок ти вибуваєш із цього питання.',
+      'Час обмежений. Коли всі закінчили або час вийшов, гра показує розв’язок із поясненням.',
+      'Потім ведучий запускає наступне питання. Наприкінці є рейтинг.'
+    ],
+    compGo: 'Усі відповідають одночасно – будь швидким!', answered: (a, b) => `Готово: ${a} з ${b}`,
+    youOk: (r, p) => `✔ Правильно! Місце ${r}, +${p} балів. Чекаємо на інших …`, youBad: p => `✘ Неправильно (${p} бали). У тебе ще одна спроба.`,
+    youOut: '✘ Двічі неправильно – ти вибуваєш із цього питання. Чекаємо на інших …', timeOver: '⏱ Час вийшов!',
+    results: 'Результат цього питання', colRank: 'Місце', colName: 'Ім’я', colTime: 'Час', colPts: 'Бали',
+    chosenBy: n => `обрали: ${n}`, nextHost: n => `${n} запускає наступне питання.`,
+    ranking: 'Рейтинг', myScore: 'Мої бали', winner: n => `🏆 Перемога: ${n}`,
+    logCOk: (n, r, p) => `⚡ ${n}: правильно – місце ${r} (+${p})`, logCBad: (n, p) => `✘ ${n}: неправильно (${p})`,
+    logCOut: (n, p) => `✘ ${n}: двічі неправильно (${p}) – вибуває з цього питання`, logTimeUp: '⏱ Час вийшов!', logStartComp: 'Змагання розпочато. Успіхів!',
     reviewHint: 'Натисніть угорі на місію, щоб переглянути її ще раз.',
     missionsL: 'Місії', history: 'Хід цієї місії', backLive: '▶ Назад до поточного питання', viewing: 'Перегляд',
     firstTry: (n, p) => `✔ ${n}: правильно з 1-ї спроби (+${p})`, secondTry: (n, p) => `✔ ${n}: правильно з 2-ї спроби (+${p})`,
@@ -107,6 +161,24 @@ window.UI = {
     ]
   },
   tr: {
+    modeL: 'Oyun modu', modeTeam: '👥 Takım – birlikte, bir kişi cevaplar', modeComp: '⚡ Yarışma – herkes aynı anda, en hızlı kim?',
+    timeL: 'Soru başına süre', sec: n => `${n} saniye`, howTeamT: '👥 Takım oyunu', howCompT: '⚡ Yarışma',
+    howComp: [
+      'Herkes birbirine karşı oynar. Herkes aynı soruyu aynı anda alır.',
+      'Doğru cevaba olabildiğince hızlı tıkla.',
+      'Doğru cevap puanı: 1. sıra = 10, 2. = 8, 3. = 6, sonrası 5.',
+      'Yanlış cevap: −3 puan. 2 hatadan sonra bu sorudan çıkarsın.',
+      'Süre sınırlı. Herkes bitirince veya süre dolunca oyun çözümü açıklamasıyla gösterir.',
+      'Sonra oyun yöneticisi sıradaki soruyu başlatır. Sonunda bir sıralama vardır.'
+    ],
+    compGo: 'Herkes aynı anda cevaplıyor – hızlı ol!', answered: (a, b) => `${b} kişiden ${a} kişi bitirdi`,
+    youOk: (r, p) => `✔ Doğru! ${r}. sıra, +${p} puan. Diğerleri bekleniyor …`, youBad: p => `✘ Yanlış (${p} puan). Bir deneme hakkın daha var.`,
+    youOut: '✘ İki kez yanlış – bu sorudan çıktın. Diğerleri bekleniyor …', timeOver: '⏱ Süre doldu!',
+    results: 'Bu sorunun sonucu', colRank: 'Sıra', colName: 'İsim', colTime: 'Süre', colPts: 'Puan',
+    chosenBy: n => `seçenler: ${n}`, nextHost: n => `${n} sıradaki soruyu başlatır.`,
+    ranking: 'Sıralama', myScore: 'Puanım', winner: n => `🏆 Kazanan: ${n}`,
+    logCOk: (n, r, p) => `⚡ ${n}: doğru – ${r}. sıra (+${p})`, logCBad: (n, p) => `✘ ${n}: yanlış (${p})`,
+    logCOut: (n, p) => `✘ ${n}: iki kez yanlış (${p}) – bu sorudan çıktı`, logTimeUp: '⏱ Süre doldu!', logStartComp: 'Yarışma başladı. Bol şans!',
     reviewHint: 'Tekrar bakmak için yukarıdan bir göreve tıklayın.',
     missionsL: 'Görevler', history: 'Bu görevin geçmişi', backLive: '▶ Güncel soruya dön', viewing: 'Geriye bakış',
     firstTry: (n, p) => `✔ ${n}: 1. denemede doğru (+${p})`, secondTry: (n, p) => `✔ ${n}: 2. denemede doğru (+${p})`,

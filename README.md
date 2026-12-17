@@ -12,6 +12,12 @@ Alle Missionen spielen im Firmennetz der „Bäckerei Sonne“.
 - **Sprachen** (pro Spieler wählbar): Deutsch, Englisch, Deutsch + Ukrainisch, Deutsch + Türkisch.
 - **Chat** pro Raum.
 
+## Spielmodi (Auswahl durch die Spielleitung in der Lobby)
+- **👥 Team:** gemeinsam, pro Frage antwortet eine Person (siehe oben).
+- **⚡ Wettbewerb:** alle beantworten dieselbe Frage gleichzeitig, mit Zeitlimit (20, 30 oder 60 s).
+  Richtig: Platz 1 = 10, Platz 2 = 8, Platz 3 = 6, danach 5 Punkte. Jede falsche Antwort: −3 Punkte, nach 2 Fehlern ist man für diese Frage raus.
+  Wenn alle fertig sind oder die Zeit abläuft, folgt die Auflösung mit Erklärungen, Ergebnistabelle und „gewählt von“. Rangliste live und am Ende.
+
 ## Start
 - Lokal: `npm install && npm start` → http://localhost:3000
 - Docker / Portainer-Stack: `docker compose up -d --build` → http://SERVER:3021
