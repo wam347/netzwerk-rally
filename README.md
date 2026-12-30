@@ -18,6 +18,10 @@ Alle Missionen spielen im Firmennetz der „Bäckerei Sonne“.
   Richtig: Platz 1 = 10, Platz 2 = 8, Platz 3 = 6, danach 5 Punkte. Jede falsche Antwort: −3 Punkte, nach 2 Fehlern ist man für diese Frage raus.
   Wenn alle fertig sind oder die Zeit abläuft, folgt die Auflösung mit Erklärungen, Ergebnistabelle und „gewählt von“. Rangliste live und am Ende.
 
+## Direkt zu einer Mission
+`?mission=dns` an der Adresse: Ein neuer Raum spielt nur diese Mission. Mehrere gehen mit Komma, z. B. `?mission=arp,dns`.
+Kennungen: `dhcp`, `arp`, `dns`, `icmp`, `sntp`. Ohne Angabe laufen alle fünf. So öffnen die Seiten in Heft gleich das passende Thema.
+
 ## Start
 - Lokal: `npm install && npm start` → http://localhost:3000
 - Docker / Portainer-Stack: `docker compose up -d --build` → http://SERVER:3021
