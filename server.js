@@ -16,6 +16,13 @@ const RANK_MIN = 5;
 const WRONG = -3;               // Wettbewerb: Minuspunkte pro falscher Antwort
 const TIMES = [20, 30, 60];     // wählbare Zeit pro Frage (Sekunden)
 
+// Missionen eines Raums: alle oder nur die aus der Adresse (?mission=dns oder ?mission=arp,dns)
+function chosen(m) {
+  const ids = String(m || '').toLowerCase().split(',').map(x => x.trim());
+  const list = missions.map((x, i) => i).filter(i => ids.includes(missions[i].id));
+  return list.length ? list : missions.map((x, i) => i);
+}
+
 function active(r) { const n = r.players.length; return n ? r.players[r.turn % n] : null; }
 function log(r, entry) { r.log.push(entry); if (r.log.length > 30) r.log.shift(); }
 function addScore(r, name, p) { r.scores[name] = (r.scores[name] || 0) + p; }
@@ -56,7 +63,7 @@ function send(code) {
       code, phase: r.phase, me: p.name, mode: r.mode, time: r.time,
       players: r.players.map(x => x.name), host: host && host.name, isHost: !!host && host.id === p.id,
       score: r.score, scores, log: r.log.slice(-10),
-      mi: r.mi, si: r.si, total: missions.length,
+      mi: r.mi, si: r.si, list: r.list, total: r.list.length,
       order: r.order, fb: r.fb, hist: r.hist,
       // Team: Versuche der aktiven Person sind für alle sichtbar
       tried: comp ? (mine ? mine.tried : []) : r.tried,
@@ -73,11 +80,11 @@ function send(code) {
 io.on('connection', sock => {
   let code = null, lastChat = 0;
 
-  sock.on('join', ({ room, name } = {}) => {
+  sock.on('join', ({ room, name, mission } = {}) => {
     const c = String(room || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 12);
     name = String(name || '').trim().slice(0, 20);
     if (!c || !name) return;
-    const r = rooms[c] = rooms[c] || { players: [], phase: 'lobby', mode: 'team', time: 30, mi: 0, si: 0, turn: 0, score: 0, scores: {}, log: [], chat: [], order: [], tried: [], fb: null, hist: [], cq: null, timer: null };
+    const r = rooms[c] = rooms[c] || { players: [], phase: 'lobby', mode: 'team', time: 30, list: chosen(mission), mi: 0, si: 0, turn: 0, score: 0, scores: {}, log: [], chat: [], order: [], tried: [], fb: null, hist: [], cq: null, timer: null };
     if (r.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return sock.emit('err', 'nameTaken');
     code = c;
     r.players.push({ id: sock.id, name }); sock.join(code);   // Punkte bleiben beim Wieder-Beitreten (gleicher Name) erhalten
@@ -95,7 +102,7 @@ io.on('connection', sock => {
 
   sock.on('start', () => {
     const r = rooms[code]; if (!r || r.players[0].id !== sock.id || r.phase === 'play') return;
-    Object.assign(r, { phase: 'play', mi: 0, si: 0, turn: 0, score: 0, scores: {}, log: [{ k: 'start', mode: r.mode }], hist: [] });
+    Object.assign(r, { phase: 'play', mi: r.list[0], si: 0, turn: 0, score: 0, scores: {}, log: [{ k: 'start', mode: r.mode }], hist: [] });
     newStep(r, code); send(code);
   });
 
@@ -147,7 +154,7 @@ io.on('connection', sock => {
     const allowed = r.mode === 'comp' ? host && host.id === sock.id : (a && a.id === sock.id) || (host && host.id === sock.id);
     if (!allowed) return;
     r.turn++;
-    if (++r.si >= missions[r.mi].steps.length) { log(r, { k: 'mission', mi: r.mi }); r.si = 0; r.mi++; }
+    if (++r.si >= missions[r.mi].steps.length) { log(r, { k: 'mission', mi: r.mi }); r.si = 0; r.mi = r.list[r.list.indexOf(r.mi) + 1] ?? missions.length; }
     if (r.mi >= missions.length) { r.phase = 'done'; r.fb = null; r.cq = null; clearTimeout(r.timer); } else newStep(r, code);
     send(code);
   });

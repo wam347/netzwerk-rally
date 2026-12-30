@@ -84,3 +84,5 @@ table.res th,table.res td{text-align:left;padding:5px 8px;border-bottom:1px soli
 .by{display:block;margin-top:4px;font-size:.85em;opacity:.85}
 ol.rank{margin:6px 0;padding-left:4px;list-style:none}ol.rank li{padding:4px 0;border-bottom:1px solid #334155;display:flex;gap:8px}
 ol.rank li b{margin-left:auto}
+.err{color:#fca5a5;font-weight:bold;margin:6px 0}
+.mlist{margin:0;padding-left:22px}

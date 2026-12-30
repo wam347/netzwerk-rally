@@ -9,6 +9,7 @@ let C = null;            // Inhalte vom Server: { network, missions, glossary }
 let st = null;           // aktueller Spielstand
 let mode = store.get('nr-lang') || 'de';
 let lexFilter = 'all';
+const startMission = new URLSearchParams(location.search).get('mission') || undefined;   // z. B. ?mission=dns von einer Seite in Heft
 let joined = null;       // für automatisches Wieder-Beitreten nach Verbindungsabbruch
 
 // ---------- Sprache ----------
@@ -53,13 +54,13 @@ function login() {
   $('layout').classList.remove('ingame'); $('chatbox').hidden = true;
   $('game').innerHTML = '<div class="card">' + howHTML() + '</div>' +
     '<div class="card"><input id="nm" maxlength="20"><input id="room" maxlength="12">' +
-    '<button class="big" id="joinBtn">' + U('join') + '</button></div>';
+    '<p class="err" id="joinErr" role="alert" hidden></p><button class="big" id="joinBtn">' + U('join') + '</button></div>';
   $('nm').placeholder = U1('name'); $('room').placeholder = U1('room');
   $('nm').value = store.get('nr-name') || ''; $('room').value = store.get('nr-room') || '';
   const go = () => {
     const name = $('nm').value.trim(), room = $('room').value.trim(); if (!name || !room) return;
     store.set('nr-name', name); store.set('nr-room', room);
-    joined = { room, name }; sock.emit('join', joined);
+    joined = { room, name, mission: startMission }; sock.emit('join', joined);
   };
   $('joinBtn').onclick = go;
   $('room').onkeydown = $('nm').onkeydown = e => { if (e.key === 'Enter') go(); };
@@ -149,13 +150,13 @@ function missionHead(mi, sub) {
 
 // Missions-Leiste: abgeschlossene Missionen sind anklickbar
 function missionNav(x) {
-  const cur = x.phase === 'done' ? x.total : x.mi;
-  return '<div class="card mnav"><span class="muted">' + esc(U1('missionsL')) + ':</span>' + C.missions.map((m, i) => {
-    const done = i < cur, live = i === cur && x.phase === 'play';
+  const cur = x.phase === 'done' ? C.missions.length : x.mi;
+  return '<div class="card mnav"><span class="muted">' + esc(U1('missionsL')) + ':</span>' + x.list.map((i, nr) => {
+    const m = C.missions[i], done = i < cur, live = i === cur && x.phase === 'play';
     const sel = viewMi === i || (viewMi === null && live);
     return '<button class="mbtn' + (done ? ' done' : live ? ' live' : ' locked') + (sel ? ' sel' : '') + '" data-mi="' + i + '"' +
       (done || live ? '' : ' disabled') + ' title="' + esc(m.title[langs()[0]] || m.title.de) + '">' +
-      (done ? '✔ ' : live ? '▶ ' : '🔒 ') + (i + 1) + ' ' + esc(m.id.toUpperCase()) + '</button>';
+      (done ? '✔ ' : live ? '▶ ' : '🔒 ') + (nr + 1) + ' ' + esc(m.id.toUpperCase()) + '</button>';
   }).join('') + '</div>';
 }
 
@@ -177,7 +178,7 @@ setInterval(tickTimer, 250);
 function render() {
   const x = st;
   $('layout').classList.add('ingame'); $('chatbox').hidden = false;
-  const cur = x.phase === 'done' ? x.total : x.mi;
+  const cur = x.phase === 'done' ? C.missions.length : x.mi;
   if (x.phase === 'lobby' || (viewMi !== null && viewMi >= cur)) viewMi = null;
 
   let h = '<div class="card bar"><span>' + esc(U1('roomL')) + ': <b>' + esc(x.code) + '</b></span><span>' + (x.mode === 'comp' ? esc(U1('myScore')) + ': <b>' + myScore(x) + '</b>' : esc(U1('points')) + ': <b>' + x.score + '</b>') + '</span>' +
@@ -189,7 +190,8 @@ function render() {
     const choice = (val, cur, label, attr) => x.isHost
       ? '<button class="choice' + (val === cur ? ' on' : '') + '" data-' + attr + '="' + val + '">' + label + '</button>'
       : '<div class="choice ro' + (val === cur ? ' on' : '') + '">' + label + '</div>';
-    h += '<div class="card"><h3>' + U('modeL') + '</h3>' + choice('team', x.mode, U('modeTeam'), 'mode') + choice('comp', x.mode, U('modeComp'), 'mode') +
+    h += '<div class="card"><h3>' + U('missionsL') + '</h3><ul class="mlist">' + x.list.map(i => '<li>' + T(C.missions[i].title) + '</li>').join('') + '</ul></div>' +
+      '<div class="card"><h3>' + U('modeL') + '</h3>' + choice('team', x.mode, U('modeTeam'), 'mode') + choice('comp', x.mode, U('modeComp'), 'mode') +
       (x.mode === 'comp' ? '<h3 style="margin-top:12px">' + U('timeL') + '</h3><div class="times">' + [20, 30, 60].map(t => choice(t, x.time, esc(U1('sec', t)), 'time')).join('') + '</div>' : '') +
       (x.isHost ? '<button class="big" id="startBtn">' + U('start') + '</button>' : '<p class="muted">' + U('waitHost', x.host) + '</p>') + '</div>' +
       '<div class="card">' + howHTML() + '</div>';
@@ -197,7 +199,7 @@ function render() {
     // Rückblick auf eine abgeschlossene Mission
     if (x.phase === 'play') h += '<button class="big" id="liveBtn">' + U('backLive') + '</button>';
     h += '<p class="muted" style="margin:0 2px 10px">' + U('reviewHint') + '</p>';
-    h += missionHead(viewMi, U1('viewing') + ' · ' + U1('mission', viewMi + 1, x.total));
+    h += missionHead(viewMi, U1('viewing') + ' · ' + U1('mission', x.list.indexOf(viewMi) + 1, x.total));
     h += x.hist.filter(e => e.mi === viewMi).map(histHTML).join('');
   } else if (x.phase === 'done') {
     h += '<div class="card"><h2>' + (x.mode === 'comp' ? U('winner', x.scores[0] ? x.scores[0].n : '–') : U('done')) + '</h2>' +
@@ -206,7 +208,7 @@ function render() {
       (x.host === x.me ? '<button class="big" id="againBtn">' + U('again') + '</button>' : '') + '</div>';
   } else {
     const m = C.missions[x.mi], s = m.steps[x.si];
-    h += missionHead(x.mi, U1('mission', x.mi + 1, x.total) + ' · ' + U1('step', x.si + 1, m.steps.length));
+    h += missionHead(x.mi, U1('mission', x.list.indexOf(x.mi) + 1, x.total) + ' · ' + U1('step', x.si + 1, m.steps.length));
     // Verlauf: bereits beantwortete Fragen dieser Mission bleiben stehen
     const past = x.hist.filter(e => e.mi === x.mi && e.si < x.si);
     if (past.length) h += '<h3 class="sect">📜 ' + U('history') + '</h3>' + past.map(histHTML).join('');
@@ -303,7 +305,8 @@ sock.on('chatlog', msgs => { $('chatlist').innerHTML = ''; msgs.forEach(addMsg);
 sock.on('chat', addMsg);
 
 // ---------- Verbindung ----------
-sock.on('err', k => alert(UI[langs()[0]][k] || k));
+// Kein alert(): Im Rahmen (Heft) zeigt der Browser solche Fenster nicht an.
+sock.on('err', k => { const el = $('joinErr'); if (!el) return; el.innerHTML = UI.de[k] ? U(k) : esc(k); el.hidden = false; });
 sock.on('state', s => { st = s; clockOff = s.now - Date.now(); render(); });
 sock.on('disconnect', () => { st = null; if (C) login(); });
 sock.on('connect', () => { if (joined) sock.emit('join', joined); });

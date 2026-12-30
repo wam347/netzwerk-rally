@@ -45,7 +45,7 @@ window.UI = {
     howTitle: 'So funktioniert das Spiel',
     how: [
       'Ihr spielt als Team. Alle geben denselben Raumcode ein.',
-      'Es gibt 5 Missionen. Jede Mission ist eine kleine Geschichte im Netz der Bäckerei Sonne.',
+      'Jede Mission ist eine kleine Geschichte im Netz der Bäckerei Sonne.',
       'In jeder Frage spielt eine Person eine Rolle, zum Beispiel „Laptop“ oder „Router“. Nur diese Person darf klicken.',
       'Alle anderen sehen die Antworten auch. Helft euch! Redet miteinander oder schreibt im Chat.',
       'Richtig beim 1. Versuch: 10 Punkte. Richtig beim 2. Versuch: 5 Punkte.',
@@ -98,7 +98,7 @@ window.UI = {
     howTitle: 'How the game works',
     how: [
       'You play as a team. Everyone enters the same room code.',
-      'There are 5 missions. Each mission is a short story in the network of Sonne Bakery.',
+      'Each mission is a short story in the network of Sonne Bakery.',
       'In each question one person plays a role, for example “laptop” or “router”. Only this person can click.',
       'Everyone else can see the answers too. Help each other! Talk or write in the chat.',
       'Correct on the 1st try: 10 points. Correct on the 2nd try: 5 points.',
@@ -151,7 +151,7 @@ window.UI = {
     howTitle: 'Як працює гра',
     how: [
       'Ви граєте командою. Усі вводять однаковий код кімнати.',
-      'Є 5 місій. Кожна місія – коротка історія в мережі пекарні «Сонне».',
+      'Кожна місія – коротка історія в мережі пекарні «Сонне».',
       'У кожному питанні одна людина грає роль, наприклад «ноутбук» або «маршрутизатор». Натискати може лише ця людина.',
       'Усі інші теж бачать відповіді. Допомагайте одне одному! Говоріть або пишіть у чаті.',
       'Правильно з 1-ї спроби: 10 балів. Правильно з 2-ї спроби: 5 балів.',
@@ -204,7 +204,7 @@ window.UI = {
     howTitle: 'Oyun nasıl oynanır',
     how: [
       'Takım olarak oynuyorsunuz. Herkes aynı oda kodunu girer.',
-      '5 görev var. Her görev, Sonne Fırını’nın ağında geçen kısa bir hikâye.',
+      'Her görev, Sonne Fırını’nın ağında geçen kısa bir hikâye.',
       'Her soruda bir kişi bir rol oynar, örneğin “dizüstü bilgisayar” veya “yönlendirici”. Sadece bu kişi tıklayabilir.',
       'Diğer herkes de cevapları görür. Birbirinize yardım edin! Konuşun veya sohbete yazın.',
       '1. denemede doğru: 10 puan. 2. denemede doğru: 5 puan.',
